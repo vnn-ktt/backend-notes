@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose'
-import { Document } from 'mongoose'
+import { Document, Types } from 'mongoose'
 import { User } from '../users/user.schema'
 
 @Schema({timestamps: true})
@@ -10,8 +10,12 @@ export class Note extends Document {
     @Prop({required: true})
     content: string
 
-    @Prop({required: true, ref: 'User'})
-    userId: User
+    @Prop({
+        type: Types.ObjectId,
+        ref: User.name,
+        required: true,
+    })
+    userId: Types.ObjectId;
 }
 
 export const NoteSchema = SchemaFactory.createForClass(Note)
